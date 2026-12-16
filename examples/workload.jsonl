@@ -1,0 +1,4 @@
+{"name": "customer_lookup", "runs_per_day": 300, "sql": "SELECT event_ts, amount, payload FROM demo.events WHERE customer_id = 12345 AND event_date >= DATE '2026-11-26'"}
+{"name": "incident_window", "runs_per_day": 120, "sql": "SELECT * FROM demo.events WHERE event_date = DATE '2026-11-25' AND event_ts BETWEEN TIMESTAMP '2026-11-25 09:00:00' AND TIMESTAMP '2026-11-25 10:00:00'"}
+{"name": "country_dashboard", "runs_per_day": 48, "sql": "SELECT country, sum(amount) FROM demo.events WHERE country = 'IN' AND event_date >= DATE '2026-11-28' GROUP BY country"}
+{"name": "revenue_trend", "runs_per_day": 6, "sql": "SELECT event_date, sum(amount) FROM demo.events GROUP BY event_date"}
